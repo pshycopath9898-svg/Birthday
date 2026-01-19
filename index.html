@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday Raju 🎂</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(120deg, #ff0080, #7928ca, #2afadf);
+      background-size: 300% 300%;
+      animation: bgMove 8s infinite alternate;
+      font-family: Arial, Helvetica, sans-serif;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 15px; /* mobile safe spacing */
+    }
+
+    @keyframes bgMove {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+
+    .card {
+      text-align: center;
+      background: rgba(0,0,0,0.45);
+      padding: 25px;
+      border-radius: 22px;
+      box-shadow: 0 0 40px rgba(0,0,0,0.6);
+      animation: float 3s ease-in-out infinite;
+      max-width: 360px; /* MOBILE WIDTH */
+      width: 100%;
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    h1 {
+      font-size: 2.2rem; /* mobile friendly */
+      margin-bottom: 12px;
+      animation: glow 2s infinite alternate;
+      line-height: 1.2;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #fff; }
+      to { text-shadow: 0 0 25px #ffcc00; }
+    }
+
+    p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+    .hint {
+      margin-top: 15px;
+      font-size: 0.85rem;
+      opacity: 0.7;
+    }
+
+  </style>
+</head>
+<body>
+
+  
+
+  <div class="card">
+    <h1>🎂 Happy Birthday 🎂</h1>
+    <h1>RAJU DON</h1>
+    <p>May your life shine brighter every year ✨</p>
+    <div class="hint">😌🎶</div>
+  </div>
+
+  <script>
+
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    const ctx = new AudioContext();
+
+    function playTone(freq, time) {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      gain.gain.setValueAtTime(0.2, ctx.currentTime);
+      osc.stop(ctx.currentTime + time);
+    }
+
+    function sleep(ms) {
+      return new Promise(r => setTimeout(r, ms));
+    }
+
+    async function playHappyBirthday() {
+      if (ctx.state === 'suspended') await ctx.resume();
+
+      const notes = [
+        [264,500],[264,300],[297,800],
+        [264,800],[352,800],[330,1600],
+        [264,500],[264,300],[297,800],
+        [264,800],[396,800],[352,1600],
+        [264,500],[264,300],[528,800],
+        [440,800],[352,800],[330,800],[297,1600],
+        [466,500],[466,300],[440,800],
+        [352,800],[396,800],[352,1600]
+      ];
+
+      for (let n of notes) {
+        playTone(n[0], n[1]/1000);
+        await sleep(n[1]);
+      }
+    }
+
+   
+    document.body.addEventListener('click', playHappyBirthday, { once:true });
+
+
+    const texts = [
+      
+      "Another year, another upgrade 🚀",
+    
+      "May all your dreams come true ✨"
+    ];
+
+    let i = 0;
+    setInterval(() => {
+      document.querySelector('p').innerText = texts[i];
+      i = (i + 1) % texts.length;
+    }, 3000);
+  </script>
+
+</body>
+</html>
